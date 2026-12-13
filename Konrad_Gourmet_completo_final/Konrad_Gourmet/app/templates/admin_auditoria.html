@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Auditoría | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+  <h1 class="h2 fw-bold">Auditoría</h1>
+  <p class="text-secondary mb-0">Acciones de negocio registradas cuando la operación termina bien.</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="table-responsive kg-scroll">
+      <table class="table table-sm">
+        <thead>
+          <tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Detalle</th></tr>
+        </thead>
+        <tbody id="tablaAuditoria">
+          <tr><td colspan="5" class="text-secondary">Cargando auditoría…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_logs.js"></script>{% endblock %}

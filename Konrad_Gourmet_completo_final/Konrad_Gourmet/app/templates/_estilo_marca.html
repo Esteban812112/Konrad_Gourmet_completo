@@ -1,0 +1,12 @@
+<style>
+  :root {
+    --kg-primary: {{ color_primario }};
+    --kg-primary-rgb: {{ color_rgb }};
+    {%- if acento %}
+    --kg-gold: {{ acento.color }};
+    --kg-gold-rgb: {{ acento.rgb }};
+    --kg-gold-soft: {{ acento.suave }};
+    --kg-gold-deep: {{ acento.profundo }};
+    {%- endif %}
+  }
+</style>

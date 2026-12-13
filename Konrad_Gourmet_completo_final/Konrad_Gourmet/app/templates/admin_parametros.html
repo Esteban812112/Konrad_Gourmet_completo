@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Parámetros | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+  <h1 class="h2 fw-bold">Parámetros</h1>
+  <p class="text-secondary mb-0">Umbrales, hora del descuento diario, nombre de marca y color de la interfaz.</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr><th>Parámetro</th><th>Descripción</th><th>Valor</th><th></th></tr>
+        </thead>
+        <tbody id="tablaParametros">
+          <tr><td colspan="4" class="text-secondary">Cargando parámetros…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_parametros.js"></script>{% endblock %}

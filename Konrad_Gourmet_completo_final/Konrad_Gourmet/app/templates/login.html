@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17120f">
+  <title>Iniciar sesión | {{ marca }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/css/styles.css" rel="stylesheet">
+  {% include "_estilo_marca.html" %}
+</head>
+<body>
+<div class="kg-auth">
+
+  <section class="kg-auth-hero">
+    <a class="kg-brand" href="/">
+      <span class="kg-brand-mark">{% include "_logo.html" %}</span>
+      <span><span class="kg-brand-name">{{ marca }}</span><span class="kg-brand-sub">Sistema de abastecimiento</span></span>
+    </a>
+
+    <div>
+      <h2 class="kg-auth-quote">Una gran cocina empieza en la <em>despensa</em>.</h2>
+      <p class="kg-auth-lede">Solicitudes, cotizaciones, inventario y pedidos de todas las sucursales, reunidos en un solo lugar y con la precisión que merece cada plato.</p>
+      <ul class="kg-auth-points">
+        <li><i class="bi bi-box-seam"></i>Inventario con alertas en tiempo real</li>
+        <li><i class="bi bi-file-earmark-text"></i>Cotizaciones y órdenes de compra trazables</li>
+        <li><i class="bi bi-shield-check"></i>Acceso por rol y auditoría completa</li>
+      </ul>
+    </div>
+
+    <div class="kg-auth-foot">Fundación Universitaria Konrad Lorenz</div>
+  </section>
+
+  <section class="kg-auth-panel">
+    <div class="kg-auth-card">
+      <span class="kg-eyebrow">Bienvenido</span>
+      <h1>Iniciar sesión</h1>
+      <p class="lead-sm">Ingresa con tu cuenta para continuar a tu panel de trabajo.</p>
+
+      {% if error %}
+      <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-circle"></i><span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      <form action="/login" method="POST">
+        <div class="kg-field">
+          <label class="form-label" for="email">Correo electrónico</label>
+          <i class="bi bi-envelope lead-icon"></i>
+          <input type="email" id="email" name="email" class="form-control" placeholder="nombre@restaurante.com" autocomplete="username" autofocus required>
+        </div>
+
+        <div class="kg-field">
+          <label class="form-label" for="password">Contraseña</label>
+          <i class="bi bi-lock lead-icon"></i>
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+          <button class="kg-eye" type="button" data-kg-eye="password" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button>
+        </div>
+
+        <button class="btn btn-kg w-100 mt-2" type="submit">Entrar al sistema <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+
+      <div class="kg-auth-secure"><i class="bi bi-shield-lock"></i>Conexión protegida · contraseñas cifradas</div>
+    </div>
+  </section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/ui.js"></script>
+</body>
+</html>

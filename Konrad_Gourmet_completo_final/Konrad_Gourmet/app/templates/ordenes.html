@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Órdenes de compra | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Compras</p>
+  <h1 class="h2 fw-bold">Órdenes de compra</h1>
+  <p class="text-secondary mb-0">Solo se puede emitir una orden a partir de una cotización en estado OPCIONADA.</p>
+</div>
+<div class="row g-4">
+  {% if puede_emitir %}
+  <section class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Emitir orden</h2>
+        <form id="formOrden">
+          <label class="form-label" for="cotizacion">Cotización opcionada</label>
+          <select class="form-select mb-3" id="cotizacion" required></select>
+          <button class="btn btn-kg w-100" type="submit">Crear orden de compra</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  <section class="col-12 {% if puede_emitir %}col-lg-8{% endif %}">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Órdenes emitidas</h2>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr><th>N.º</th><th>Cotización</th><th>Fecha</th><th>Total</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tablaOrdenes">
+              <tr><td colspan="5" class="text-secondary">Cargando órdenes…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script id="permisos" type="application/json">{{ {"emitir": puede_emitir} | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/js/ordenes.js"></script>{% endblock %}

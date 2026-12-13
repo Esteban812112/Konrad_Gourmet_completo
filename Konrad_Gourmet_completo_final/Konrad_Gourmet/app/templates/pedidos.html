@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Pedidos | {{ marca }}{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">
+    Operación
+  </p>
+
+  <h1 class="h2 fw-bold">Pedidos</h1>
+
+  <p class="text-secondary mb-0">
+    Registro y gestión de pedidos de mesa.
+    El inventario se descuenta al realizar el descuento diario.
+  </p>
+</div>
+
+<div class="row g-4">
+
+  {% if puede_crear %}
+  <section class="col-12 col-lg-4">
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4">
+
+        <h2 class="h5">Nuevo pedido</h2>
+
+        <form id="formPedido">
+
+          {% if puede_elegir_sucursal %}
+
+          <label class="form-label" for="sucursal">
+            Sucursal
+          </label>
+
+          <select
+            class="form-select mb-3"
+            id="sucursal"
+            required>
+          </select>
+
+          {% endif %}
+
+          <label class="form-label" for="mesa">
+            Mesa
+          </label>
+
+          <input
+            class="form-control mb-3"
+            id="mesa"
+            maxlength="30"
+            placeholder="Ej. 12"
+            required>
+
+          <div
+            id="lineas"
+            class="d-flex flex-column gap-2 mb-3">
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm mb-3"
+            id="agregarLinea">
+
+            Agregar plato
+
+          </button>
+
+          <button
+            class="btn btn-kg w-100"
+            type="submit">
+
+            Registrar pedido
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+  {% endif %}
+
+  <section class="col-12 {% if puede_crear %}col-lg-8{% endif %}">
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+          <h2 class="h5 mb-0">
+            Pedidos registrados
+          </h2>
+
+          {% if puede_filtrar_sucursal %}
+
+          <select
+            class="form-select form-select-sm"
+            id="filtroSucursal"
+            style="max-width: 16rem">
+
+          </select>
+
+          {% endif %}
+
+        </div>
+
+        <div class="table-responsive">
+
+          <table class="table align-middle">
+
+            <thead>
+
+              <tr>
+                <th>N.º</th>
+                <th>Fecha</th>
+                <th>Mesa</th>
+                <th>Detalle</th>
+                <th>Total</th>
+                <th>Inventario</th>
+                <th>Acciones</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="tablaPedidos">
+
+              <tr>
+                <td colspan="7" class="text-secondary">
+                  Cargando pedidos…
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<script id="sucursales" type="application/json">
+  {{ sucursales | tojson }}
+</script>
+
+<script id="permisos" type="application/json">
+  {
+    "crear": {{ 'true' if puede_crear else 'false' }},
+    "filtrar": {{ 'true' if puede_filtrar_sucursal else 'false' }},
+    "elegir": {{ 'true' if puede_elegir_sucursal else 'false' }},
+    "preparar": {{ 'true' if puede_preparar else 'false' }},
+    "venderCancelar": {{ 'true' if puede_vender_cancelar else 'false' }}
+  }
+</script>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="/static/js/pedidos.js"></script>
+
+{% endblock %}

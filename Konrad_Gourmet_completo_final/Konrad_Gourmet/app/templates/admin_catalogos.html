@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Catálogos | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+  <h1 class="h2 fw-bold">Catálogos</h1>
+  <p class="text-secondary mb-0">Categorías, productos (con su unidad de medida), marcas, proveedores y sucursales. Solo el administrador puede crearlos; los demás roles los consultan.</p>
+</div>
+<div class="row g-4" id="catalogos"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_catalogos.js"></script>{% endblock %}

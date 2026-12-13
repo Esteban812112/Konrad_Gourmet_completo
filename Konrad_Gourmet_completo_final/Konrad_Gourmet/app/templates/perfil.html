@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mi perfil | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Cuenta</p>
+  <h1 class="h2 fw-bold">Mi perfil</h1>
+  <p class="text-secondary mb-0">Consulta tus datos y actualiza los que puedes cambiar. El rol y la sucursal los asigna el administrador.</p>
+</div>
+{% if mensaje %}<div class="alert {{ 'alert-success' if mensaje_ok else 'alert-danger' }}" role="status">{{ mensaje }}</div>{% endif %}
+<div class="row g-4">
+  <section class="col-12 col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-4">
+        <h2 class="h5">Datos personales</h2>
+        <p class="mb-1"><strong>Correo:</strong> {{ user.email }}</p>
+        <p class="mb-1"><strong>Rol:</strong> {{ rol_label }}</p>
+        <p class="mb-3"><strong>Sucursal:</strong> {{ sucursal or 'Todas' }}</p>
+        <form method="post" action="/perfil/datos">
+          <label class="form-label" for="full_name">Nombre completo</label>
+          <input class="form-control mb-3" id="full_name" name="full_name" value="{{ user.full_name }}" minlength="2" maxlength="120" required>
+          <button class="btn btn-kg">Guardar nombre</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="col-12 col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-4">
+        <h2 class="h5">Cambiar contraseña</h2>
+        <p class="small text-secondary">Mínimo 8 caracteres, con al menos una mayúscula, una minúscula y un número.</p>
+        <form method="post" action="/perfil/clave" autocomplete="off">
+          <label class="form-label" for="current_password">Contraseña actual</label>
+          <input class="form-control mb-3" type="password" id="current_password" name="current_password" required>
+          <label class="form-label" for="new_password">Contraseña nueva</label>
+          <input class="form-control mb-3" type="password" id="new_password" name="new_password" minlength="8" maxlength="128" required>
+          <button class="btn btn-kg">Cambiar contraseña</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

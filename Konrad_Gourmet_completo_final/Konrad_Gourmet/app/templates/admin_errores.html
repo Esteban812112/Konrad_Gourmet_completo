@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Logs de error | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+  <h1 class="h2 fw-bold">Logs de error</h1>
+  <p class="text-secondary mb-0">Fallos capturados por el decorador de errores, con el módulo y la traza.</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4" id="listadoErrores">
+    <p class="text-secondary mb-0">Cargando logs…</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin_logs.js"></script>{% endblock %}

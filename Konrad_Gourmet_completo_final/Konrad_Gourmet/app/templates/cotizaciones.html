@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Cotizaciones | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Compras</p>
+  <h1 class="h2 fw-bold">Cotizaciones</h1>
+  <p class="text-secondary mb-0">El auxiliar genera la solicitud al proveedor. El director registra los precios ofrecidos y el sistema clasifica cada cotización.</p>
+</div>
+<div class="row g-4">
+  <section class="col-12 col-lg-4">
+    {% if puede_crear %}
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Generar cotización</h2>
+        <form id="formCotizacion">
+          <label class="form-label" for="proveedor">Proveedor</label>
+          <select class="form-select mb-3" id="proveedor" required></select>
+          <label class="form-label" for="plazo">Fecha máxima de plazo</label>
+          <input class="form-control mb-3" id="plazo" type="date" required>
+          <p class="form-label mb-2">Solicitudes pendientes</p>
+          <div id="solicitudesPendientes" class="d-flex flex-column gap-2 mb-3"></div>
+          <button class="btn btn-kg w-100" type="submit">Generar PDF y enviar</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+    {% if puede_proveedor %}
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Nuevo proveedor</h2>
+        <form id="formProveedor">
+          <label class="form-label" for="nombreProveedor">Nombre</label>
+          <input class="form-control mb-3" id="nombreProveedor" minlength="2" maxlength="150" required>
+          <label class="form-label" for="correoProveedor">Correo</label>
+          <input class="form-control mb-3" id="correoProveedor" type="email" maxlength="160" required>
+          <button class="btn btn-outline-dark w-100" type="submit">Registrar proveedor</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+  <section class="col-12 col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Cotizaciones</h2>
+          <select class="form-select form-select-sm" id="filtroEstado" style="max-width: 12rem">
+            <option value="">Todos los estados</option>
+            <option value="ENVIADA">Enviada</option>
+            <option value="OPCIONADA">Opcionada</option>
+            <option value="SOSPECHOSA">Sospechosa</option>
+            <option value="RECHAZADA">Rechazada</option>
+          </select>
+        </div>
+        <div id="listado" class="d-flex flex-column gap-3"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script id="permisos" type="application/json">{{ {"crear": puede_crear, "validar": puede_validar, "proveedor": puede_proveedor} | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/js/cotizaciones.js"></script>{% endblock %}

@@ -1,0 +1,2 @@
+# Solo para la prueba de carga (no va en la imagen de la aplicación)
+locust>=2.32,<3

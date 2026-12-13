@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Gestión del menú | {{ marca }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <p class="text-uppercase small fw-semibold kg-link mb-1">Carta</p>
+    <h1 class="h2 fw-bold">Gestión del menú</h1>
+    <p class="text-secondary mb-0">Administra platos, precios e ingredientes.</p>
+  </div>
+  <a href="/menu/nuevo" class="btn btn-kg px-4"><i class="bi bi-plus-lg me-2"></i>Nuevo plato</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body p-4 kg-stat">
+      <span class="kg-stat-icon"><i class="bi bi-journal-richtext"></i></span>
+      <div><div class="kg-stat-label">Total de platos</div><div class="kg-stat-num" id="totalPlatos">0</div></div>
+    </div></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body p-4 kg-stat">
+      <span class="kg-stat-icon"><i class="bi bi-check2-circle"></i></span>
+      <div><div class="kg-stat-label">Platos activos</div><div class="kg-stat-num" id="platosActivos">0</div></div>
+    </div></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100"><div class="card-body p-4 kg-stat">
+      <span class="kg-stat-icon"><i class="bi bi-pause-circle"></i></span>
+      <div><div class="kg-stat-label">Platos inactivos</div><div class="kg-stat-num" id="platosInactivos">0</div></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <h2 class="h5 mb-3">Listado de platos</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Ingredientes</th><th>Estado</th><th class="text-end">Acciones</th></tr>
+        </thead>
+        <tbody id="tablaPlatos">
+          <tr><td colspan="6" class="text-secondary">Cargando platos…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function cargarPlatos() {
+  const tabla = document.getElementById("tablaPlatos");
+  try {
+    const platos = await api("/menu/api/dishes");
+    tabla.innerHTML = "";
+    let activos = 0;
+
+    platos.forEach((plato) => {
+      if (plato.is_active) activos++;
+      const fila = document.createElement("tr");
+      const nombre = celda(fila, plato.name);
+      nombre.className = "fw-semibold";
+      celda(fila, plato.category && plato.category.name);
+      celda(fila, "$ " + dinero(plato.price));
+      celda(fila, plato.ingredients ? plato.ingredients.length : 0);
+      celda(fila, plato.is_active ? "Activo" : "Inactivo");
+
+      const acciones = document.createElement("td");
+      acciones.className = "text-end";
+      const editar = document.createElement("a");
+      editar.href = "/menu/" + plato.id + "/editar";
+      editar.className = "btn btn-sm btn-outline-dark me-1";
+      editar.textContent = "Editar";
+      acciones.appendChild(editar);
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "btn btn-sm " + (plato.is_active ? "btn-outline-secondary" : "btn-outline-success");
+      boton.textContent = plato.is_active ? "Desactivar" : "Activar";
+      boton.addEventListener("click", () => cambiarEstado(plato.id));
+      acciones.appendChild(boton);
+      fila.appendChild(acciones);
+      tabla.appendChild(fila);
+    });
+
+    document.getElementById("totalPlatos").textContent = platos.length;
+    document.getElementById("platosActivos").textContent = activos;
+    document.getElementById("platosInactivos").textContent = platos.length - activos;
+
+    if (!platos.length) filaVacia(tabla, 6, "Todavía no hay platos registrados.");
+  } catch (error) {
+    filaVacia(tabla, 6, "Error al cargar los platos.");
+    mostrarAviso(error.message, false);
+  }
+}
+
+async function cambiarEstado(id) {
+  if (!confirm("¿Deseas cambiar el estado de este plato?")) return;
+  try {
+    await api("/menu/api/dishes/" + id + "/toggle", { method: "PATCH" });
+    mostrarAviso("Estado del plato actualizado.");
+    cargarPlatos();
+  } catch (error) {
+    mostrarAviso(error.message || "No se pudo cambiar el estado.", false);
+  }
+}
+
+cargarPlatos();
+</script>
+{% endblock %}

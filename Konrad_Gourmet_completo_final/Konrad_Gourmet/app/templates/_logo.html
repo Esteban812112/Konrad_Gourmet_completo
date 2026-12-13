@@ -1,0 +1,11 @@
+{%- if logo_url -%}
+<img src="{{ logo_url }}" alt="Logo de {{ marca }}" class="kg-logo-img" referrerpolicy="no-referrer">
+{%- else -%}
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 22h24"/>
+  <path d="M6 22a10 10 0 0 1 20 0"/>
+  <path d="M16 12V9.5"/>
+  <circle cx="16" cy="8" r="1.6"/>
+  <path d="M9.5 25.5h13" opacity=".6"/>
+</svg>
+{%- endif -%}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Solicitudes | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Abastecimiento</p>
+  <h1 class="h2 fw-bold">Solicitudes de alimentos</h1>
+  <p class="text-secondary mb-0">El jefe de cocina pide productos. Compras consulta las solicitudes para cotizar.</p>
+</div>
+<div class="row g-4">
+  {% if puede_crear %}
+  <section class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Nueva solicitud</h2>
+        <form id="formSolicitud">
+          {% if puede_elegir_sucursal %}
+          <label class="form-label" for="sucursal">Sucursal</label>
+          <select class="form-select mb-3" id="sucursal" required></select>
+          {% endif %}
+          <label class="form-label" for="notas">Notas</label>
+          <textarea class="form-control mb-3" id="notas" maxlength="255" rows="2"></textarea>
+          <div id="lineas" class="d-flex flex-column gap-2 mb-3"></div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mb-3" id="agregarLinea">Agregar producto</button>
+          <button class="btn btn-kg w-100" type="submit">Crear solicitud</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  <section class="col-12 {% if puede_crear %}col-lg-8{% endif %}">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-3">Solicitudes</h2>
+        <div class="row g-2 mb-3">
+          {% if puede_filtrar_sucursal %}
+          <div class="col-12 col-md-4"><select class="form-select form-select-sm" id="filtroSucursal" aria-label="Sucursal"></select></div>
+          {% endif %}
+          <div class="col-6 col-md-4"><input class="form-control form-control-sm" id="filtroDesde" type="date" aria-label="Desde"></div>
+          <div class="col-6 col-md-4"><input class="form-control form-control-sm" id="filtroHasta" type="date" aria-label="Hasta"></div>
+          <div class="col-12 col-md-4"><select class="form-select form-select-sm" id="filtroProducto" aria-label="Producto"></select></div>
+          <div class="col-6 col-md-4"><select class="form-select form-select-sm" id="filtroMarca" aria-label="Marca"></select></div>
+          <div class="col-6 col-md-4">
+            <select class="form-select form-select-sm" id="filtroEstado" aria-label="Estado">
+              <option value="">Todos los estados</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="EN_TRAMITE">En trámite</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-4"><button class="btn btn-outline-secondary btn-sm w-100" id="limpiarFiltros" type="button">Limpiar filtros</button></div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr><th>N.º</th><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Marca</th><th>Estado</th><th></th></tr>
+            </thead>
+            <tbody id="tablaSolicitudes">
+              <tr><td colspan="7" class="text-secondary">Cargando solicitudes…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script id="sucursales" type="application/json">{{ sucursales | tojson }}</script>
+<script id="permisos" type="application/json">{{ {"crear": puede_crear, "filtrar": puede_filtrar_sucursal, "elegir": puede_elegir_sucursal} | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/js/unidades.js"></script><script src="/static/js/solicitudes.js"></script>{% endblock %}

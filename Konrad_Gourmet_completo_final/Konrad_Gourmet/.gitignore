@@ -1,0 +1,25 @@
+# Entorno virtual y Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secretos y configuración local
+.env
+
+# Base de datos local, respaldos y archivos generados
+*.db
+*.sqlite
+*.sqlite3
+backups/
+storage/cotizaciones/*.pdf
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Certificados reales (los de demostración viven en un volumen de Docker)
+deploy/certs/

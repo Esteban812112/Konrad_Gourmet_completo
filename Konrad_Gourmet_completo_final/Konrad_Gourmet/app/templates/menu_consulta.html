@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Menú | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Consulta</p>
+  <h1 class="h2 fw-bold">Menú de la sucursal</h1>
+  <p class="text-secondary mb-0">Platos disponibles para tomar pedidos. Solo consulta: el menú lo administra el jefe de cocina.</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Plato</th><th>Categoría</th><th>Descripción</th><th>Precio</th><th>Estado</th></tr></thead>
+        <tbody id="tablaMenu"><tr><td colspan="5" class="text-secondary">Cargando menú…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const tabla = document.getElementById("tablaMenu");
+  try {
+    const platos = await api("/menu/api/dishes");
+    if (!platos.length) { filaVacia(tabla, 5, "Todavía no hay platos en el menú."); return; }
+    tabla.innerHTML = "";
+    platos.forEach((plato) => {
+      const fila = document.createElement("tr");
+      celda(fila, plato.name);
+      celda(fila, plato.category && plato.category.name);
+      celda(fila, plato.description);
+      celda(fila, "$ " + dinero(plato.price));
+      celda(fila, plato.is_active ? "Disponible" : "No disponible");
+      tabla.appendChild(fila);
+    });
+  } catch (error) {
+    filaVacia(tabla, 5, "No se pudo cargar el menú.");
+    mostrarAviso(error.message, false);
+  }
+})();
+</script>
+{% endblock %}

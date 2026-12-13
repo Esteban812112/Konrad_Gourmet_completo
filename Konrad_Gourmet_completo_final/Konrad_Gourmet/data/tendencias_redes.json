@@ -1,0 +1,9 @@
+{
+  "_nota": "Archivo simulado (supuesto S3): en producción lo reemplaza un adaptador a la API de redes sociales.",
+  "tendencias": [
+    {"red": "Instagram", "tema": "bowls saludables", "palabras_clave": ["arroz", "pollo", "aguacate", "verdura"], "menciones": 12400},
+    {"red": "TikTok", "tema": "almuerzo casero colombiano", "palabras_clave": ["frijol", "arroz", "res", "platano"], "menciones": 9800},
+    {"red": "X", "tema": "proteína para el gimnasio", "palabras_clave": ["pollo", "huevo", "atun"], "menciones": 5300},
+    {"red": "Facebook", "tema": "postres con fruta", "palabras_clave": ["fresa", "mango", "banano"], "menciones": 2100}
+  ]
+}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Usuarios | {{ marca }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+    <h1 class="h2 fw-bold">Gestión de usuarios</h1>
+    <p class="text-secondary mb-0">Crea cuentas, asigna uno de los seis perfiles y controla su acceso.</p>
+  </div>
+  <a href="/panel" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Volver al panel</a>
+</div>
+
+{% if mensaje %}
+<div class="alert alert-info alert-dismissible fade show" role="status">
+  <i class="bi bi-info-circle me-2"></i>{{ mensaje|replace('+',' ') }}
+  <button class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <section class="col-12 col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h2 class="h5">Crear usuario</h2>
+        <p class="small text-secondary">La contraseña se almacena usando hash bcrypt.</p>
+        <form method="post" action="/admin/usuarios/crear">
+          <label class="form-label">Nombre completo</label>
+          <input class="form-control mb-3" name="full_name" minlength="2" maxlength="120" required>
+          <label class="form-label">Correo electrónico</label>
+          <input class="form-control mb-3" type="email" name="email" maxlength="160" required>
+          <label class="form-label">Contraseña inicial</label>
+          <input class="form-control mb-3" type="password" name="password" minlength="8" maxlength="128" required>
+          <label class="form-label">Perfil / rol</label>
+          <select class="form-select mb-3" name="role" required>
+            {% for value, label in roles.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+          <label class="form-label">Sucursal</label>
+          <select class="form-select mb-1" name="branch_id">
+            <option value="">Sin sucursal (administrador y roles de oficina)</option>
+            {% for b in sucursales %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}
+          </select>
+          <p class="small text-secondary mb-4">Jefe de cocina y mesero trabajan solo en su sucursal. Los demás roles ven todas.</p>
+          <button class="btn btn-kg w-100">Crear cuenta</button>
+        </form>
+      </div>
+    </div>
+    <div class="alert alert-light border mt-3 small">
+      <i class="bi bi-shield-check me-1" style="color:var(--kg-gold-deep)"></i>
+      <strong>Regla de seguridad:</strong> el administrador no puede desactivar su propia cuenta ni al último administrador activo.
+    </div>
+  </section>
+
+  <section class="col-12 col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Usuarios registrados</h2>
+          <span class="badge text-bg-light">{{ users|length }} cuentas</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Usuario</th><th>Rol y sucursal</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            {% for u in users %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="kg-avatar flex-none">{{ (u.full_name or '?')[:1] | upper }}</span>
+                    <div>
+                      <div class="fw-semibold">{{ u.full_name }}</div>
+                      <div class="small text-secondary">{{ u.email }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <form id="edit-{{ u.id }}" method="post" action="/admin/usuarios/{{ u.id }}/actualizar">
+                    <input type="hidden" name="full_name" value="{{ u.full_name }}">
+                    <select class="form-select form-select-sm role-select" name="role" onchange="document.getElementById('edit-{{ u.id }}').requestSubmit()" aria-label="Rol de {{ u.full_name }}">
+                      {% for value, label in roles.items() %}<option value="{{ value }}" {% if u.role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select>
+                    <select class="form-select form-select-sm mt-1" name="branch_id" onchange="document.getElementById('edit-{{ u.id }}').requestSubmit()" aria-label="Sucursal de {{ u.full_name }}">
+                      <option value="">{{ 'Sin sucursal' if not u.branch_id else 'Conservar' }}</option>
+                      {% for b in sucursales %}<option value="{{ b.id }}" {% if u.branch_id == b.id %}selected{% endif %}>{{ b.name }}</option>{% endfor %}
+                    </select>
+                  </form>
+                </td>
+                <td>
+                  {% if u.is_active %}<span class="kg-pill kg-pill--ok">Activo</span>{% else %}<span class="kg-pill kg-pill--off">Inactivo</span>{% endif %}
+                </td>
+                <td class="text-end">
+                  <form method="post" action="/admin/usuarios/{{ u.id }}/estado" onsubmit="return confirm('¿Confirmas cambiar el estado de esta cuenta?')">
+                    <input type="hidden" name="active" value="{{ 'false' if u.is_active else 'true' }}">
+                    <button class="btn btn-sm {{ 'btn-outline-danger' if u.is_active else 'btn-outline-success' }}" {% if u.id == admin.id %}disabled title="No puedes desactivar tu propia cuenta"{% endif %}>{{ 'Desactivar' if u.is_active else 'Activar' }}</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4" class="text-center text-secondary py-4">Todavía no hay usuarios.</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="card border-0 shadow-sm rounded-4 mt-4">
+  <div class="card-body p-4">
+    <h2 class="h5">Auditoría reciente</h2>
+    <p class="small text-secondary">Registro de acciones administrativas exitosas.</p>
+    <div class="table-responsive kg-scroll">
+      <table class="table table-sm">
+        <thead><tr><th>Fecha (UTC)</th><th>Usuario actor</th><th>Acción</th><th>Detalle</th></tr></thead>
+        <tbody>
+        {% for log in audit %}
+          <tr><td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td><td>{{ log.user_id or 'Sistema' }}</td><td>{{ log.action }}</td><td>{{ log.detail }}</td></tr>
+        {% else %}
+          <tr><td colspan="4" class="text-secondary">Sin movimientos registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Roles y permisos | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Administración</p>
+  <h1 class="h2 fw-bold">Roles y permisos</h1>
+  <p class="text-secondary mb-0">Matriz vigente. Se genera desde la misma definición que protege cada ruta del servidor, así que lo que ves aquí es lo que realmente se aplica. <strong>Limitado</strong> = solo su sucursal (o solo lo que registró).</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle text-center">
+        <thead>
+          <tr>
+            <th class="text-start">Funcionalidad</th>
+            {% for c in columnas %}<th>{{ c }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for fila in filas %}
+          <tr>
+            <td class="text-start">{{ fila.funcionalidad }}</td>
+            {% for celda in fila.celdas %}
+            <td><span class="badge {{ 'text-bg-success' if celda == 'Sí' else ('text-bg-warning' if celda == 'Limitado' else 'text-bg-light border') }}">{{ celda }}</span></td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="small text-secondary mb-0">El administrador tiene acceso a todo. Los intentos de acceso sin permiso quedan registrados en Auditoría como ACCESO_DENEGADO.</p>
+  </div>
+</div>
+{% endblock %}

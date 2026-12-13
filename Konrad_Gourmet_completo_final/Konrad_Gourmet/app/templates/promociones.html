@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Promociones | {{ marca }}{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small fw-semibold kg-link mb-1">Promociones</p>
+  <h1 class="h2 fw-bold">Productos destacados y tendencias</h1>
+  <p class="text-secondary mb-0">Productos más solicitados del último mes y tendencias en redes sociales que coinciden con el catálogo.</p>
+</div>
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4">
+    <div class="row g-4">
+      <div class="col-12 col-lg-6"><h2 class="h6">Productos más solicitados (30 días)</h2><ul id="promoProductos" class="small mb-0"></ul></div>
+      <div class="col-12 col-lg-6"><h2 class="h6">Tendencias en redes sociales</h2><ul id="promoTendencias" class="small mb-0"></ul></div>
+    </div>
+    {% if puede_enviar %}
+    <hr>
+    <button class="btn btn-kg" id="enviarPromociones" type="button">Enviar a jefes de cocina</button>
+    <p class="small text-secondary mt-3 mb-0" id="promoDestinatarios"></p>
+    {% endif %}
+  </div>
+</div>
+<script id="permisos" type="application/json">{{ {"enviar": puede_enviar} | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/js/promociones.js"></script>{% endblock %}
